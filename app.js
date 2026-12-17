@@ -429,11 +429,12 @@
       statusElement.textContent = "Petunjuk tidak tersedia untuk posisi ini.";
       return;
     }
+    resetStreak();
     hintedMove = { from: move.from, to: move.to };
     selectedSquare = null;
     legalTargets = [];
     renderBoard();
-    statusElement.textContent = "Petunjuk: " + move.from + " ke " + move.to + ".";
+    statusElement.textContent = "Petunjuk: " + move.from + " ke " + move.to + ". Streak direset.";
   }
 
   function undoMove() {
