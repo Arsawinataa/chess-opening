@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Chess Opening Trainer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Chess Opening Trainer">
+        <span class="brand-icon" aria-hidden="true">♞</span>
+        <span>Chess<span class="brand-accent">Lab</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> LATIHAN PEMBUKAAN</div>
+    </header>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">TINGKATKAN PERMAINANMU</p>
+        <h1>Chess Opening Trainer</h1>
+        <p class="subtitle">Kuasai pembukaan, satu langkah pada satu waktu.</p>
+      </div>
+      <div class="streak-card" aria-live="polite">
+        <span class="streak-icon" aria-hidden="true">✦</span>
+        <div><span class="streak-label">STREAK LATIHAN</span><strong id="streak-count">0</strong></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="board-column" aria-label="Papan latihan">
+        <div class="board-meta">
+          <div class="turn-indicator"><span class="turn-dot" id="turn-dot"></span><span id="turn-label">Giliran Putih</span></div>
+          <span class="orientation-label" id="orientation-label">Putih di bawah</span>
+        </div>
+        <div class="board-shell">
+          <div id="board" class="board" role="grid" aria-label="Papan catur"></div>
+        </div>
+        <div class="board-footer">
+          <div class="player-tag">
+            <span class="player-piece" id="bottom-piece" aria-hidden="true">♙</span>
+            <span class="player-label"><span id="bottom-player">Kamu</span><small id="bottom-color">Bidak Putih</small></span>
+          </div>
+          <span class="board-status" id="board-status" aria-live="polite">Pilih langkah pembukaanmu.</span>
+          <div class="player-tag opponent-tag">
+            <span class="player-label"><span id="top-player">Teori</span><small id="top-color">Bidak Hitam</small></span>
+            <span class="player-piece" id="top-piece" aria-hidden="true">♟</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <section class="panel-section opening-section">
+          <div class="section-title-row">
+            <div><p class="eyebrow">PILIH JALUR</p><h2>Opening Repertoire</h2></div>
+            <span class="book-icon" aria-hidden="true">▤</span>
+          </div>
+          <div class="side-switch" role="group" aria-label="Pilih sisi bermain">
+            <button type="button" class="side-switch-button is-active" data-side="w" aria-pressed="true">♙ <span>Main Putih</span></button>
+            <button type="button" class="side-switch-button" data-side="b" aria-pressed="false">♟ <span>Main Hitam</span></button>
+          </div>
+          <label class="sr-only" for="opening-select">Pilih pembukaan</label>
+          <select id="opening-select">
+            <optgroup label="Main sebagai Putih" data-side="w">
+              <option value="qgd">Queen's Gambit Declined</option>
+              <option value="qga">Queen's Gambit Accepted</option>
+              <option value="london">London System</option>
+              <option value="italian">Italian Game</option>
+              <option value="ruy">Ruy Lopez</option>
+              <option value="scotch">Scotch Game</option>
+              <option value="kings-gambit">King's Gambit</option>
+              <option value="vienna">Vienna Game</option>
+              <option value="english">English Opening</option>
+              <option value="reti">Réti Opening</option>
+            </optgroup>
+            <optgroup label="Main sebagai Hitam" data-side="b" hidden>
+              <option value="sicilian">Sicilian Defense vs 1. e4</option>
+              <option value="french">French Defense vs 1. e4</option>
+              <option value="caro">Caro-Kann Defense vs 1. e4</option>
+              <option value="scandinavian">Scandinavian Defense vs 1. e4</option>
+              <option value="kings-indian">King's Indian Defense vs 1. d4</option>
+              <option value="pirc">Pirc Defense vs 1. e4</option>
+              <option value="dutch">Dutch Defense vs 1. d4</option>
+              <option value="slav">Slav Defense vs 1. d4</option>
+              <option value="nimzo-indian">Nimzo-Indian Defense vs 1. d4</option>
+              <option value="alekhine">Alekhine Defense vs 1. e4</option>
+            </optgroup>
+          </select>
+          <div class="opening-info">
+            <span class="side-pill" id="side-pill">PUTIH</span>
+            <span id="opening-description">Pembukaan solid melawan Queen's Gambit.</span>
+          </div>
+        </section>
+
+        <section class="panel-section practice-section">
+          <div class="section-title-row">
+            <div><p class="eyebrow">MODE LATIHAN</p><h2>Langkah berikutnya</h2></div>
+            <span class="practice-badge"><span></span> Aktif</span>
+          </div>
+          <p class="next-move" id="next-move">Mulai dengan <strong>1. d4</strong></p>
+          <div class="action-row">
+            <button type="button" class="button button-primary" id="hint-button"><span aria-hidden="true">✧</span> Hint</button>
+            <button type="button" class="button button-secondary" id="undo-button"><span aria-hidden="true">↶</span> Undo</button>
+          </div>
+          <div class="action-row secondary-actions">
+            <button type="button" class="button button-quiet" id="reset-button"><span aria-hidden="true">⟳</span> Reset Papan</button>
+            <button type="button" class="button button-quiet" id="flip-button"><span aria-hidden="true">⇅</span> Flip Board</button>
+          </div>
+          <button type="button" class="button button-primary replay-button" id="replay-button" hidden>Ulangi Opening</button>
+        </section>
+
+        <section class="panel-section history-section">
+          <div class="section-title-row">
+            <div><p class="eyebrow">PERJALANANMU</p><h2>Move History</h2></div>
+            <span class="move-count" id="move-count">0 langkah</span>
+          </div>
+          <div class="history-list" id="history-list" aria-live="polite">
+            <span class="history-empty">Langkahmu akan muncul di sini</span>
+          </div>
+        </section>
+
+        <div class="panel-footnote"><span aria-hidden="true">ⓘ</span> Ikuti teori pembukaan untuk menyelesaikan latihan.</div>
+      </aside>
+    </div>
+    <footer class="footer">LATIHAN CATUR · <span>MAIN DENGAN TUJUAN</span></footer>
+  </main>
+</body>
+</html>
